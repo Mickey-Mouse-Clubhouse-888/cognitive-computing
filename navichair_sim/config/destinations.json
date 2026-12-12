@@ -1,0 +1,6 @@
+{
+  "Reception": {"x": -1.8, "y": -1.4, "yaw": 0.0},
+  "Ward": {"x": -1.8, "y": 1.4, "yaw": 0.0},
+  "Pharmacy": {"x": 1.8, "y": -1.4, "yaw": 0.0},
+  "Consultation Room": {"x": 1.8, "y": 1.4, "yaw": 0.0}
+}
