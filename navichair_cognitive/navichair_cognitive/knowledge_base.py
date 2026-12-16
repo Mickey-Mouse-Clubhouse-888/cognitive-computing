@@ -120,6 +120,31 @@ class WorkingMemory:
             if obs.status == "active" and (now - obs.last_seen) > ttl_seconds:
                 obs.status = "cleared"
 
+    def distance_to_destination(self) -> Optional[float]:
+        dest = self.current_destination
+        if not dest or dest not in self.destinations:
+            return None
+        target = self.destinations[dest]
+        rx, ry, _ = self.robot_pose
+        return math.hypot(rx - float(target["x"]), ry - float(target["y"]))
+
+    def nearest_graph_node(self, x: float, y: float) -> str:
+        """Pick the closest graph node using destination and corridor coordinates."""
+        candidates: Dict[str, Tuple[float, float]] = {
+            "N_WEST_JUNCTION": (-1.2, 0.0),
+            "N_EAST_JUNCTION": (1.2, 0.0),
+        }
+        for cfg in self.destinations.values():
+            if "node" in cfg:
+                candidates[cfg["node"]] = (float(cfg["x"]), float(cfg["y"]))
+        for zone_name, cfg in self.corridor_zones.items():
+            candidates[zone_name] = (float(cfg["x"]), float(cfg["y"]))
+
+        return min(
+            candidates.keys(),
+            key=lambda n: math.hypot(x - candidates[n][0], y - candidates[n][1]),
+        )
+
     def evaluate_alternative_route_score(self, blocked_corridor: str) -> float:
         """
         Returns 0.0 (Unavailable), 0.5 (Limited), or 1.0 (Available) using BFS
@@ -129,8 +154,7 @@ class WorkingMemory:
             return 1.0
 
         rx, ry, _ = self.robot_pose
-        # Pick closest graph node to robot
-        start_node = "N_WEST_JUNCTION" if rx < 0 else "N_EAST_JUNCTION"
+        start_node = self.nearest_graph_node(rx, ry)
         goal_node = self.destinations[self.current_destination]["node"]
 
         blocked_nodes = {

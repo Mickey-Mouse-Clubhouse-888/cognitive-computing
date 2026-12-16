@@ -25,10 +25,12 @@ class RuleBasedReasoner:
         side_clearance: float,
         active_obs: Optional[ObstacleRecord],
         now: float,
+        dist_to_goal: Optional[float] = None,
     ) -> CognitiveDecision:
         persistence_s = active_obs.persistence_seconds if active_obs else 0.0
         corridor = active_obs.corridor if active_obs else "CLEAR"
         alt_score = self.memory.evaluate_alternative_route_score(corridor)
+        near_goal = dist_to_goal is not None and dist_to_goal < 0.55
 
         factors = {
             "front_distance_m": round(front_dist, 3),
@@ -36,14 +38,17 @@ class RuleBasedReasoner:
             "persistence_s": round(persistence_s, 2),
             "corridor": corridor,
             "alt_route_score": alt_score,
+            "dist_to_goal_m": round(dist_to_goal, 3) if dist_to_goal is not None else None,
             "mode": "BASELINE_THRESHOLD" if self.baseline_mode else "COGNITIVE_FUZZY_RULES",
         }
 
         # RULE 0 (Hard Safety Override - Proposal Section 4.3 & 4.6)
-        if self.memory.emergency_stop_active or front_dist < 0.30:
+        # Allow slightly tighter clearance (0.22m) during final goal approach (<0.55m)
+        hard_stop_limit = 0.22 if near_goal else 0.30
+        if self.memory.emergency_stop_active or front_dist < hard_stop_limit:
             return CognitiveDecision(
                 action="STOP",
-                explanation=f"Hard safety stop triggered: obstacle at {front_dist:.2f}m (< 0.30m safety limit) or E-Stop active.",
+                explanation=f"Hard safety stop triggered: obstacle at {front_dist:.2f}m (< {hard_stop_limit:.2f}m safety limit) or E-Stop active.",
                 factors=factors,
                 share_obstacle=(active_obs is not None),
             )
@@ -99,8 +104,8 @@ class RuleBasedReasoner:
                 submit_candidate_map=submit_candidate,
             )
 
-        # RULE 3: Persistent blockage WITH alternative route -> REROUTE
-        if (candidate_action == "REROUTE" or persistence_s >= 8.0) and alt_score > 0.1 and front_dist < 1.2:
+        # RULE 3: Persistent blockage WITH alternative route -> REROUTE (skip if already near goal)
+        if not near_goal and (candidate_action == "REROUTE" or persistence_s >= 8.0) and alt_score > 0.1 and front_dist < 1.2:
             return CognitiveDecision(
                 action="REROUTE",
                 explanation=(
