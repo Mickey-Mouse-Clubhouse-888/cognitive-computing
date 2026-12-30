@@ -1,0 +1,10 @@
+{
+  "Reception":         {"x":  0.14, "y": -0.05, "yaw": 0.0,  "floor": 1},
+  "Ward A":            {"x":  0.09, "y":  5.97, "yaw": 0.0,  "floor": 1},
+  "Ward B":            {"x":  4.35, "y":  6.20, "yaw": 0.0,  "floor": 1},
+  "Emergency":         {"x":  4.36, "y":  0.14, "yaw": 0.0,  "floor": 1},
+  "Pharmacy":          {"x":  7.52, "y":  0.04, "yaw": 3.14, "floor": 1},
+  "Consultation Room": {"x":  7.44, "y":  6.13, "yaw": 3.14, "floor": 1},
+  "F2 - ICU":          {"x": 13.35, "y":  5.08, "yaw": 3.14, "floor": 2},
+  "F2 - Lab":          {"x": 13.23, "y":  1.12, "yaw": 3.14, "floor": 2}
+}

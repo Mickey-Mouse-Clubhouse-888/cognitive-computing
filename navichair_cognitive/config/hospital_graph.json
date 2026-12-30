@@ -1,0 +1,51 @@
+{
+  "map_version": "Hospital_Map_v2_Scanned_2Floor",
+  "floor_zones": {
+    "1": { "name": "Floor 1 - Main Hospital", "x_min": -1.2, "x_max":  8.93, "y_min": -1.2, "y_max": 7.4 },
+    "2": { "name": "Floor 2 - Upper Wing",    "x_min":  8.93, "x_max": 15.0, "y_min": -0.5, "y_max": 6.5 }
+  },
+  "destinations": {
+    "Reception":         { "x":  0.14, "y": -0.05, "yaw": 0.0,  "floor": 1, "node": "N_RECEPTION" },
+    "Ward A":            { "x":  0.09, "y":  5.97, "yaw": 0.0,  "floor": 1, "node": "N_WARD_A" },
+    "Ward B":            { "x":  4.35, "y":  6.20, "yaw": 0.0,  "floor": 1, "node": "N_WARD_B" },
+    "Emergency":         { "x":  4.36, "y":  0.14, "yaw": 0.0,  "floor": 1, "node": "N_EMERGENCY" },
+    "Pharmacy":          { "x":  7.52, "y":  0.04, "yaw": 3.14, "floor": 1, "node": "N_PHARMACY" },
+    "Consultation Room": { "x":  7.44, "y":  6.13, "yaw": 3.14, "floor": 1, "node": "N_CONSULT" },
+    "F2 - ICU":          { "x": 13.35, "y":  5.08, "yaw": 3.14, "floor": 2, "node": "N_F2_ICU" },
+    "F2 - Lab":          { "x": 13.23, "y":  1.12, "yaw": 3.14, "floor": 2, "node": "N_F2_LAB" }
+  },
+  "graph": {
+    "N_RECEPTION":       ["N_F1_WEST_HALL", "N_F1_CORR_C"],
+    "N_WARD_A":          ["N_F1_WEST_HALL", "N_F1_CORR_A"],
+    "N_F1_WEST_HALL":    ["N_RECEPTION", "N_WARD_A", "N_F1_CORR_B"],
+    "N_F1_CORR_A":       ["N_WARD_A", "N_WARD_B", "N_CONSULT"],
+    "N_WARD_B":          ["N_F1_CORR_A", "N_F1_MID_CROSS"],
+    "N_F1_CORR_B":       ["N_F1_WEST_HALL", "N_F1_MID_CROSS", "N_F1_EAST_HALL"],
+    "N_F1_MID_CROSS":    ["N_WARD_B", "N_F1_CORR_B", "N_EMERGENCY"],
+    "N_EMERGENCY":       ["N_F1_CORR_C", "N_F1_MID_CROSS"],
+    "N_F1_CORR_C":       ["N_RECEPTION", "N_EMERGENCY", "N_PHARMACY"],
+    "N_CONSULT":         ["N_F1_CORR_A", "N_F1_EAST_HALL"],
+    "N_PHARMACY":        ["N_F1_CORR_C", "N_F1_EAST_HALL"],
+    "N_F1_EAST_HALL":    ["N_CONSULT", "N_PHARMACY", "N_F1_CORR_B", "N_ELEVATOR"],
+    "N_ELEVATOR":        ["N_F1_EAST_HALL", "N_F2_LOBBY"],
+    "N_F2_LOBBY":        ["N_ELEVATOR", "N_F2_CORR_NORTH", "N_F2_CORR_SOUTH"],
+    "N_F2_CORR_NORTH":   ["N_F2_LOBBY", "N_F2_ICU"],
+    "N_F2_CORR_SOUTH":   ["N_F2_LOBBY", "N_F2_LAB"],
+    "N_F2_ICU":          ["N_F2_CORR_NORTH", "N_F2_EAST_HALL"],
+    "N_F2_LAB":          ["N_F2_CORR_SOUTH", "N_F2_EAST_HALL"],
+    "N_F2_EAST_HALL":    ["N_F2_ICU", "N_F2_LAB"]
+  },
+  "corridor_zones": {
+    "N_F1_WEST_HALL":  { "x":  0.20, "y": 3.00, "radius": 1.1, "floor": 1 },
+    "N_F1_CORR_A":     { "x":  4.35, "y": 6.10, "radius": 1.1, "floor": 1 },
+    "N_F1_CORR_B":     { "x":  4.35, "y": 3.05, "radius": 1.1, "floor": 1 },
+    "N_F1_CORR_C":     { "x":  4.35, "y": 0.10, "radius": 1.1, "floor": 1 },
+    "N_F1_MID_CROSS":  { "x":  4.35, "y": 4.55, "radius": 0.9, "floor": 1 },
+    "N_F1_EAST_HALL":  { "x":  7.90, "y": 3.05, "radius": 1.0, "floor": 1 },
+    "N_ELEVATOR":      { "x":  8.93, "y": 3.04, "radius": 0.9, "floor": 1 },
+    "N_F2_LOBBY":      { "x": 10.10, "y": 3.04, "radius": 0.9, "floor": 2 },
+    "N_F2_CORR_NORTH": { "x": 11.70, "y": 5.05, "radius": 1.0, "floor": 2 },
+    "N_F2_CORR_SOUTH": { "x": 11.70, "y": 1.10, "radius": 1.0, "floor": 2 },
+    "N_F2_EAST_HALL":  { "x": 13.50, "y": 3.05, "radius": 1.0, "floor": 2 }
+  }
+}
