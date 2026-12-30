@@ -16,10 +16,10 @@
 
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>
-      <pose>0 0 10 0 0 0</pose>
-      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <pose>2 0 12 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
       <specular>0.2 0.2 0.2 1</specular>
-      <direction>-0.5 0.1 -0.9</direction>
+      <direction>-0.4 0.1 -0.9</direction>
     </light>
 
     <model name="ground_plane">
@@ -27,129 +27,345 @@
       <link name="link">
         <collision name="collision"><geometry><plane><normal>0 0 1</normal></plane></geometry></collision>
         <visual name="visual">
-          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
-          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse></material>
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material><ambient>0.86 0.86 0.86 1</ambient><diffuse>0.86 0.86 0.86 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- 5.2m x 4.4m Miniature Hospital Walls -->
+    <!-- Visual Floor Differentiation: Floor 1 (Warm Light Gray) vs Floor 2 (Distinct Light Teal-Blue) -->
+    <model name="floor_surfaces">
+      <static>true</static>
+      <link name="floor_1_tile">
+        <pose>-1.0 0.0 0.001 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>10.0 8.0 0.002</size></box></geometry>
+          <material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.92 0.92 0.90 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="floor_2_tile">
+        <pose>6.75 0.0 0.001 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>5.5 6.0 0.002</size></box></geometry>
+          <material><ambient>0.78 0.90 0.96 1</ambient><diffuse>0.78 0.90 0.96 1</diffuse></material>
+        </visual>
+      </link>
+      <!-- Elevator / Floor Transition Zone at x=4.0, y=0.0 -->
+      <link name="elevator_zone_pad">
+        <pose>4.0 0.0 0.003 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>1.1 1.55 0.004</size></box></geometry>
+          <material><ambient>0.95 0.82 0.25 1</ambient><diffuse>0.95 0.82 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <!-- Big Floor Banners -->
+      <link name="floor_1_banner">
+        <pose>-1.0 4.35 0.005 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>3.2 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/floor1_banner.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+      <link name="floor_2_banner">
+        <pose>6.75 3.40 0.005 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>3.0 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/floor2_banner.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+      <link name="elevator_overhead_sign">
+        <pose>4.0 0.0 1.05 0 0 1.5708</pose>
+        <visual name="v">
+          <geometry><box><size>1.20 0.05 0.36</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/elevator.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Hospital Structural Walls (Floor 1: 10m x 8m, Floor 2: 5.5m x 6m) -->
     <model name="hospital_walls">
       <static>true</static>
-      <link name="wall_north">
-        <pose>0 2.2 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>5.2 0.1 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>5.2 0.1 0.5</size></box></geometry></visual>
+
+      <!-- Floor 1 Outer Walls -->
+      <link name="f1_wall_north">
+        <pose>-1.0 4.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>10.15 0.15 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10.15 0.15 0.5</size></box></geometry>
+          <material><ambient>0.25 0.27 0.30 1</ambient><diffuse>0.25 0.27 0.30 1</diffuse></material>
+        </visual>
       </link>
-      <link name="wall_south">
-        <pose>0 -2.2 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>5.2 0.1 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>5.2 0.1 0.5</size></box></geometry></visual>
+      <link name="f1_wall_south">
+        <pose>-1.0 -4.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>10.15 0.15 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>10.15 0.15 0.5</size></box></geometry>
+          <material><ambient>0.25 0.27 0.30 1</ambient><diffuse>0.25 0.27 0.30 1</diffuse></material>
+        </visual>
       </link>
-      <link name="wall_east">
-        <pose>2.6 0 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>0.1 4.4 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.1 4.4 0.5</size></box></geometry></visual>
+      <link name="f1_wall_west">
+        <pose>-6.0 0.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.15 8.15 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.15 8.15 0.5</size></box></geometry>
+          <material><ambient>0.25 0.27 0.30 1</ambient><diffuse>0.25 0.27 0.30 1</diffuse></material>
+        </visual>
       </link>
-      <link name="wall_west">
-        <pose>-2.6 0 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>0.1 4.4 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.1 4.4 0.5</size></box></geometry></visual>
+      <!-- Floor 1 / Floor 2 Divider Wall with 1.6m Elevator Doorway at y=[-0.8, 0.8] -->
+      <link name="f1_divider_n">
+        <pose>4.0 2.4 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.15 3.20 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.15 3.20 0.5</size></box></geometry>
+          <material><ambient>0.20 0.38 0.52 1</ambient><diffuse>0.20 0.38 0.52 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="f1_divider_s">
+        <pose>4.0 -2.4 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.15 3.20 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.15 3.20 0.5</size></box></geometry>
+          <material><ambient>0.20 0.38 0.52 1</ambient><diffuse>0.20 0.38 0.52 1</diffuse></material>
+        </visual>
       </link>
 
-      <!-- Central Island (Creates Corridor A at y=+1.35 and Corridor B at y=-1.35) -->
-      <link name="center_island">
-        <pose>0 0 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>1.6 1.0 0.5</size></box></geometry></collision>
-        <visual name="v">
-          <geometry><box><size>1.6 1.0 0.5</size></box></geometry>
-          <material><ambient>0.3 0.55 0.75 1</ambient><diffuse>0.3 0.55 0.75 1</diffuse></material>
+      <!-- Floor 1 Internal Islands (Creates Corridors A, B, C + 3 Vertical Cross-Corridors) -->
+      <link name="island_nw">
+        <pose>-2.5 1.5 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>2.0 1.2 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.0 1.2 0.5</size></box></geometry>
+          <material><ambient>0.32 0.55 0.75 1</ambient><diffuse>0.32 0.55 0.75 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="island_ne">
+        <pose>1.4 1.5 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.8 1.2 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.8 1.2 0.5</size></box></geometry>
+          <material><ambient>0.32 0.55 0.75 1</ambient><diffuse>0.32 0.55 0.75 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="island_sw">
+        <pose>-2.5 -1.5 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>2.0 1.2 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2.0 1.2 0.5</size></box></geometry>
+          <material><ambient>0.32 0.55 0.75 1</ambient><diffuse>0.32 0.55 0.75 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="island_se">
+        <pose>1.4 -1.5 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.8 1.2 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.8 1.2 0.5</size></box></geometry>
+          <material><ambient>0.32 0.55 0.75 1</ambient><diffuse>0.32 0.55 0.75 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Floor 1 Asymmetric Landmarks (Helps AMCL distinguish corridors cleanly) -->
+      <link name="desk_west">
+        <pose>-5.6 -0.2 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.65 0.45 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.65 0.45 0.5</size></box></geometry>
+          <material><ambient>0.48 0.36 0.26 1</ambient><diffuse>0.48 0.36 0.26 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="pillar_ne">
+        <pose>3.55 3.55 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.55 0.55 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.55 0.55 0.5</size></box></geometry>
+          <material><ambient>0.45 0.45 0.50 1</ambient><diffuse>0.45 0.45 0.50 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Floor 2 Outer Walls (Compact Upper-Level Demo Wing: x=[4.0, 9.5], y=[-3.0, 3.0]) -->
+      <link name="f2_wall_north">
+        <pose>6.75 3.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>5.65 0.15 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5.65 0.15 0.5</size></box></geometry>
+          <material><ambient>0.12 0.42 0.52 1</ambient><diffuse>0.12 0.42 0.52 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="f2_wall_south">
+        <pose>6.75 -3.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>5.65 0.15 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>5.65 0.15 0.5</size></box></geometry>
+          <material><ambient>0.12 0.42 0.52 1</ambient><diffuse>0.12 0.42 0.52 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="f2_wall_east">
+        <pose>9.50 0.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.15 6.15 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.15 6.15 0.5</size></box></geometry>
+          <material><ambient>0.12 0.42 0.52 1</ambient><diffuse>0.12 0.42 0.52 1</diffuse></material>
+        </visual>
+      </link>
+      <!-- Floor 2 Center Island (Creates F2 North & South Corridors) -->
+      <link name="f2_island">
+        <pose>6.8 0.0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.4 1.4 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.4 1.4 0.5</size></box></geometry>
+          <material><ambient>0.18 0.58 0.68 1</ambient><diffuse>0.18 0.58 0.68 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- Movable Obstacle (Parked outside during Mapping; teleport into Corridor A/B for tests) -->
-    <model name="temp_trolley">
-      <pose>4.0 0.0 0.2 0 0 0</pose>
-      <link name="trolley_link">
-        <inertial>
-          <mass>5.0</mass>
-          <inertia><ixx>0.1</ixx><iyy>0.1</iyy><izz>0.1</izz></inertia>
-        </inertial>
-        <collision name="c"><geometry><box><size>0.45 0.45 0.4</size></box></geometry></collision>
-        <visual name="v">
-          <geometry><box><size>0.45 0.45 0.4</size></box></geometry>
-          <material><ambient>0.85 0.25 0.2 1</ambient><diffuse>0.85 0.25 0.2 1</diffuse></material>
+    <!-- MULTIPLE MOVABLE DYNAMIC OBSTACLES -->
+    <!-- 1. Trolley 1 (Red): Placed in Floor 1 Center Corridor B (-0.5, 0.0) on startup -->
+    <model name="temp_trolley_1">
+      <pose>-0.5 0.0 0.225 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>5.0</mass><inertia><ixx>0.1</ixx><iyy>0.1</iyy><izz>0.1</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.50 0.50 0.45</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.50 0.50 0.45</size></box></geometry>
+          <material><ambient>0.85 0.22 0.20 1</ambient><diffuse>0.85 0.22 0.20 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- Visual-Only Destination Signs (Floor Pads + Overhead Beacons, no collision/LiDAR interference) -->
+    <!-- 2. Box 1 (Brown): Placed in Floor 2 South Corridor (6.8, -1.8) on startup -->
+    <model name="temp_box_1">
+      <pose>6.8 -1.8 0.20 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>4.0</mass><inertia><ixx>0.08</ixx><iyy>0.08</iyy><izz>0.08</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.48 0.48 0.40</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.48 0.48 0.40</size></box></geometry>
+          <material><ambient>0.68 0.45 0.22 1</ambient><diffuse>0.68 0.45 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 3. Trolley 2 (Dark Red): Parked outside North wall, ready to teleport into any corridor -->
+    <model name="temp_trolley_2">
+      <pose>-2.5 5.3 0.225 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>5.0</mass><inertia><ixx>0.1</ixx><iyy>0.1</iyy><izz>0.1</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.50 0.50 0.45</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.50 0.50 0.45</size></box></geometry>
+          <material><ambient>0.65 0.12 0.15 1</ambient><diffuse>0.65 0.12 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 4. Hospital Stretcher (Amber): Parked outside North wall, wider blockage for corridor tests -->
+    <model name="temp_stretcher">
+      <pose>0.0 5.3 0.225 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>6.0</mass><inertia><ixx>0.15</ixx><iyy>0.15</iyy><izz>0.15</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.85 0.48 0.45</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.85 0.48 0.45</size></box></geometry>
+          <material><ambient>0.90 0.55 0.12 1</ambient><diffuse>0.90 0.55 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Visual-Only Destination Signs (6 on Floor 1 + 2 on Floor 2) -->
     <model name="destination_markers">
       <static>true</static>
 
-      <!-- Reception (-1.8, -1.4) : Green -->
+      <!-- 1. Reception (-4.8, -3.0) : Green (Floor 1) -->
       <link name="sign_reception_pad">
-        <pose>-1.8 -1.4 0.002 0 0 0</pose>
-        <visual name="v">
-          <geometry><cylinder><radius>0.28</radius><length>0.004</length></cylinder></geometry>
-          <material><ambient>0.15 0.85 0.25 1</ambient><diffuse>0.15 0.85 0.25 1</diffuse></material>
-        </visual>
+        <pose>-4.8 -3.0 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.15 0.80 0.25 1</ambient><diffuse>0.15 0.80 0.25 1</diffuse></material></visual>
       </link>
-      <link name="sign_reception_beacon">
-        <pose>-1.8 -1.4 1.15 0 0 0</pose>
-        <visual name="v">
-          <geometry><box><size>0.28 0.08 0.16</size></box></geometry>
-          <material><ambient>0.15 0.85 0.25 1</ambient><diffuse>0.15 0.85 0.25 1</diffuse></material>
-        </visual>
+      <link name="sign_reception_label">
+        <pose>-4.8 -3.55 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/reception.png</albedo_map></metal></pbr></material></visual>
       </link>
 
-      <!-- Ward (-1.8, 1.4) : Blue -->
-      <link name="sign_ward_pad">
-        <pose>-1.8 1.4 0.002 0 0 0</pose>
-        <visual name="v">
-          <geometry><cylinder><radius>0.28</radius><length>0.004</length></cylinder></geometry>
-          <material><ambient>0.20 0.55 0.95 1</ambient><diffuse>0.20 0.55 0.95 1</diffuse></material>
-        </visual>
+      <!-- 2. Ward A (-4.8, 3.0) : Blue (Floor 1) -->
+      <link name="sign_ward_a_pad">
+        <pose>-4.8 3.0 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.18 0.52 0.92 1</ambient><diffuse>0.18 0.52 0.92 1</diffuse></material></visual>
       </link>
-      <link name="sign_ward_beacon">
-        <pose>-1.8 1.4 1.15 0 0 0</pose>
-        <visual name="v">
-          <geometry><box><size>0.28 0.08 0.16</size></box></geometry>
-          <material><ambient>0.20 0.55 0.95 1</ambient><diffuse>0.20 0.55 0.95 1</diffuse></material>
-        </visual>
+      <link name="sign_ward_a_label">
+        <pose>-4.8 3.55 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/ward_a.png</albedo_map></metal></pbr></material></visual>
       </link>
 
-      <!-- Pharmacy (1.8, -1.4) : Orange -->
+      <!-- 3. Ward B (-0.5, 3.0) : Cyan (Floor 1) -->
+      <link name="sign_ward_b_pad">
+        <pose>-0.5 3.0 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.10 0.70 0.82 1</ambient><diffuse>0.10 0.70 0.82 1</diffuse></material></visual>
+      </link>
+      <link name="sign_ward_b_label">
+        <pose>-0.5 3.55 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/ward_b.png</albedo_map></metal></pbr></material></visual>
+      </link>
+
+      <!-- 4. Emergency (-0.5, -3.0) : Red-Pink (Floor 1) -->
+      <link name="sign_emergency_pad">
+        <pose>-0.5 -3.0 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.88 0.22 0.32 1</ambient><diffuse>0.88 0.22 0.32 1</diffuse></material></visual>
+      </link>
+      <link name="sign_emergency_label">
+        <pose>-0.5 -3.55 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/emergency.png</albedo_map></metal></pbr></material></visual>
+      </link>
+
+      <!-- 5. Pharmacy (3.0, -3.0) : Orange (Floor 1) -->
       <link name="sign_pharmacy_pad">
-        <pose>1.8 -1.4 0.002 0 0 0</pose>
-        <visual name="v">
-          <geometry><cylinder><radius>0.28</radius><length>0.004</length></cylinder></geometry>
-          <material><ambient>0.95 0.65 0.10 1</ambient><diffuse>0.95 0.65 0.10 1</diffuse></material>
-        </visual>
+        <pose>3.0 -3.0 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.94 0.58 0.08 1</ambient><diffuse>0.94 0.58 0.08 1</diffuse></material></visual>
       </link>
-      <link name="sign_pharmacy_beacon">
-        <pose>1.8 -1.4 1.15 0 0 0</pose>
-        <visual name="v">
-          <geometry><box><size>0.28 0.08 0.16</size></box></geometry>
-          <material><ambient>0.95 0.65 0.10 1</ambient><diffuse>0.95 0.65 0.10 1</diffuse></material>
-        </visual>
+      <link name="sign_pharmacy_label">
+        <pose>3.0 -3.55 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/pharmacy.png</albedo_map></metal></pbr></material></visual>
       </link>
 
-      <!-- Consultation Room (1.8, 1.4) : Purple -->
+      <!-- 6. Consultation Room (2.7, 3.0) : Purple (Floor 1) -->
       <link name="sign_consult_pad">
-        <pose>1.8 1.4 0.002 0 0 0</pose>
-        <visual name="v">
-          <geometry><cylinder><radius>0.28</radius><length>0.004</length></cylinder></geometry>
-          <material><ambient>0.75 0.30 0.90 1</ambient><diffuse>0.75 0.30 0.90 1</diffuse></material>
-        </visual>
+        <pose>2.7 3.0 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.65 0.25 0.85 1</ambient><diffuse>0.65 0.25 0.85 1</diffuse></material></visual>
       </link>
-      <link name="sign_consult_beacon">
-        <pose>1.8 1.4 1.15 0 0 0</pose>
-        <visual name="v">
-          <geometry><box><size>0.28 0.08 0.16</size></box></geometry>
-          <material><ambient>0.75 0.30 0.90 1</ambient><diffuse>0.75 0.30 0.90 1</diffuse></material>
-        </visual>
+      <link name="sign_consult_label">
+        <pose>2.7 3.55 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/consult.png</albedo_map></metal></pbr></material></visual>
+      </link>
+
+      <!-- 7. F2 - ICU (8.3, 1.9) : Teal (Floor 2) -->
+      <link name="sign_f2_icu_pad">
+        <pose>8.3 1.9 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.06 0.62 0.55 1</ambient><diffuse>0.06 0.62 0.55 1</diffuse></material></visual>
+      </link>
+      <link name="sign_f2_icu_label">
+        <pose>8.3 2.50 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/f2_icu.png</albedo_map></metal></pbr></material></visual>
+      </link>
+
+      <!-- 8. F2 - Lab (8.3, -1.9) : Gold (Floor 2) -->
+      <link name="sign_f2_lab_pad">
+        <pose>8.3 -1.9 0.003 0 0 0</pose>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.004</length></cylinder></geometry>
+          <material><ambient>0.88 0.72 0.08 1</ambient><diffuse>0.88 0.72 0.08 1</diffuse></material></visual>
+      </link>
+      <link name="sign_f2_lab_label">
+        <pose>8.3 -2.50 0.005 0 0 0</pose>
+        <visual name="v"><geometry><box><size>1.15 0.34 0.004</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>textures/f2_lab.png</albedo_map></metal></pbr></material></visual>
       </link>
     </model>
 

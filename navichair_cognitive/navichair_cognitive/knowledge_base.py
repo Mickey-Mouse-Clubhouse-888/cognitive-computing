@@ -30,13 +30,15 @@ class WorkingMemory:
         with open(graph_json_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        self.map_version: str = data.get("map_version", "Hospital_Map_v1")
+        self.map_version: str = data.get("map_version", "Hospital_Map_v2_2Floor")
+        self.floor_zones: Dict[str, dict] = data.get("floor_zones", {})
         self.destinations: Dict[str, dict] = data["destinations"]
         self.graph: Dict[str, List[str]] = data["graph"]
         self.corridor_zones: Dict[str, dict] = data.get("corridor_zones", {})
 
         # Dynamic state
-        self.robot_pose: Tuple[float, float, float] = (-1.8, -1.4, 0.0)
+        self.robot_pose: Tuple[float, float, float] = (0.0, 0.0, 0.0)
+        self.current_floor: int = 1
         self.current_destination: Optional[str] = None
         self.navigation_state: str = "IDLE"  # IDLE, MOVING, WAITING, REROUTING, STOPPED, ASSIST_REQUESTED, ARRIVED
         self.emergency_stop_active: bool = False
@@ -45,6 +47,16 @@ class WorkingMemory:
         self.obstacles: Dict[str, ObstacleRecord] = {}
         self.candidate_updates_submitted: set = set()
         self.recent_decisions: deque = deque(maxlen=25)
+
+    def identify_floor(self, x: float, y: float) -> int:
+        """Identify which floor (1 or 2) a coordinate belongs to."""
+        for floor_str, box in self.floor_zones.items():
+            if (
+                box["x_min"] <= x <= box["x_max"]
+                and box["y_min"] <= y <= box["y_max"]
+            ):
+                return int(floor_str)
+        return 2 if x >= 8.93 else 1
 
     def identify_corridor(self, x: float, y: float) -> str:
         for zone_name, cfg in self.corridor_zones.items():
@@ -130,10 +142,7 @@ class WorkingMemory:
 
     def nearest_graph_node(self, x: float, y: float) -> str:
         """Pick the closest graph node using destination and corridor coordinates."""
-        candidates: Dict[str, Tuple[float, float]] = {
-            "N_WEST_JUNCTION": (-1.2, 0.0),
-            "N_EAST_JUNCTION": (1.2, 0.0),
-        }
+        candidates: Dict[str, Tuple[float, float]] = {}
         for cfg in self.destinations.values():
             if "node" in cfg:
                 candidates[cfg["node"]] = (float(cfg["x"]), float(cfg["y"]))

@@ -22,6 +22,7 @@ setup(
     entry_points={
         'console_scripts': [
             'cognitive_node = navichair_cognitive.cognitive_node:main',
+            'auto_explorer = navichair_cognitive.auto_explorer:main',
         ],
     },
 )

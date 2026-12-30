@@ -29,7 +29,7 @@ def generate_launch_description():
         arguments=[
             '-name', 'navichair_01',
             '-topic', 'robot_description',
-            '-x', '-1.8', '-y', '-1.4', '-z', '0.05'
+            '-x', '-4.8', '-y', '-3.0', '-z', '0.05'
         ],
         output='screen',
     )

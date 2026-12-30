@@ -57,6 +57,10 @@ class FuzzyNavigationController:
             ctrl.Rule(self.distance["far"] & self.clearance["moderate"], (
                 self.p_continue["high"], self.p_stop["low"], self.p_wait["low"], self.p_reroute["low"]
             )),
+            # Far obstacle & narrow clearance -> Proceed cautiously
+            ctrl.Rule(self.distance["far"] & self.clearance["narrow"], (
+                self.p_continue["medium"], self.p_wait["low"], self.p_stop["low"], self.p_reroute["low"]
+            )),
             # Medium distance & low persistence -> Wait for temporary object to pass
             ctrl.Rule(self.distance["medium"] & self.persistence["low"], (
                 self.p_wait["high"], self.p_continue["low"], self.p_stop["low"], self.p_reroute["low"]
@@ -102,10 +106,10 @@ class FuzzyNavigationController:
         self.sim.compute()
 
         scores = {
-            "CONTINUE": round(float(self.sim.output["p_continue"]), 2),
-            "WAIT": round(float(self.sim.output["p_wait"]), 2),
-            "STOP": round(float(self.sim.output["p_stop"]), 2),
-            "REROUTE": round(float(self.sim.output["p_reroute"]), 2),
+            "CONTINUE": round(float(self.sim.output.get("p_continue", 50.0)), 2),
+            "WAIT": round(float(self.sim.output.get("p_wait", 0.0)), 2),
+            "STOP": round(float(self.sim.output.get("p_stop", 0.0)), 2),
+            "REROUTE": round(float(self.sim.output.get("p_reroute", 0.0)), 2),
         }
         best_action = max(scores, key=scores.get)
         return {"action": best_action, "scores": scores}
