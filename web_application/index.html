@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NavAI — Autonomous Rover Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-width="2" />
+            <path d="M16 7L23 23L16 19.5L9 23L16 7Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NavAI</span>
+          <span class="brand-sub">Rover Control OS</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Feature Tabs">
+        <span class="nav-section-label">Active Control</span>
+        <button class="nav-tab active" role="tab" aria-selected="true" aria-controls="panel-joystick" data-tab="joystick">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+            </svg>
+          </span>
+          <span class="nav-label">Joystick Control</span>
+          <span class="nav-badge live">LIVE</span>
+        </button>
+
+        <span class="nav-section-label">Upcoming Modules</span>
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-navigation" data-tab="navigation">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11" />
+            </svg>
+          </span>
+          <span class="nav-label">Navigation</span>
+          <span class="nav-badge soon">SOON</span>
+        </button>
+
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-mapping" data-tab="mapping">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+              <line x1="8" y1="2" x2="8" y2="18" />
+              <line x1="16" y1="6" x2="16" y2="22" />
+            </svg>
+          </span>
+          <span class="nav-label">Mapping</span>
+          <span class="nav-badge soon">SOON</span>
+        </button>
+
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-explanation" data-tab="explanation">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z" />
+              <line x1="9" y1="21" x2="15" y2="21" />
+            </svg>
+          </span>
+          <span class="nav-label">AI Explanation</span>
+          <span class="nav-badge soon">SOON</span>
+        </button>
+
+        <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-admin" data-tab="admin">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </span>
+          <span class="nav-label">Admin Dashboard</span>
+          <span class="nav-badge soon">SOON</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="hardware-pill">
+          <span class="hw-dot"></span>
+          <div>
+            <div class="hw-title">Motor Stage v1</div>
+            <div class="hw-sub">Sensors pending arrival</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Top Status Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Joystick Control</h1>
+            <p class="page-subtitle" id="pageSubtitle">Real-time manual drive interface for rover motor testing</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="connection-pill" id="openConnectionBtn" title="Configure Car Connection">
+            <span class="status-dot sim" id="connStatusDot"></span>
+            <span class="conn-label" id="connStatusLabel">Simulation Mode</span>
+            <span class="conn-chevron" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          </button>
+
+          <button class="estop-btn" id="estopBtn" title="Emergency Stop (Spacebar)">
+            <span class="estop-ring"></span>
+            <span>E-STOP</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Panels -->
+      <main class="content-viewport">
+        <!-- 1. JOYSTICK CONTROL TAB (IMPLEMENTED) -->
+        <section class="tab-panel active" id="panel-joystick" role="tabpanel">
+          <div class="joystick-layout">
+            <!-- Left / Center: Interactive Joystick Pad -->
+            <div class="card joystick-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Virtual Drive Stick</h2>
+                  <p class="card-desc">Drag joystick, touch, or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrow keys</p>
+                </div>
+                <div class="direction-chip" id="directionChip">STOPPED</div>
+              </div>
+
+              <div class="joystick-stage">
+                <div class="joystick-arena" id="joystickArena" role="application" aria-label="Rover Drive Joystick">
+                  <!-- Radar rings & crosshairs -->
+                  <div class="arena-ring ring-outer"></div>
+                  <div class="arena-ring ring-mid"></div>
+                  <div class="arena-ring ring-inner"></div>
+                  <div class="arena-axis axis-x"></div>
+                  <div class="arena-axis axis-y"></div>
+
+                  <!-- Cardinal labels -->
+                  <span class="cardinal north">FWD</span>
+                  <span class="cardinal south">REV</span>
+                  <span class="cardinal west">L</span>
+                  <span class="cardinal east">R</span>
+
+                  <!-- Dynamic vector line -->
+                  <svg class="vector-overlay" viewBox="0 0 280 280" aria-hidden="true">
+                    <line id="vectorLine" x1="140" y1="140" x2="140" y2="140" />
+                  </svg>
+
+                  <!-- Draggable Stick Knob -->
+                  <div class="joystick-knob" id="joystickKnob">
+                    <div class="knob-core"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Directional Nudges + Controls -->
+              <div class="joystick-footer-controls">
+                <div class="quick-dpad" aria-label="Quick Directional Controls">
+                  <button class="dpad-btn" data-dir="left" title="Spin Left (A)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="dpad-btn" data-dir="forward" title="Forward (W)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                  </button>
+                  <button class="dpad-btn" data-dir="backward" title="Reverse (S)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <button class="dpad-btn" data-dir="right" title="Spin Right (D)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+
+                <div class="speed-control">
+                  <div class="slider-row">
+                    <label for="maxSpeedSlider">Max Motor Power</label>
+                    <span class="mono-value" id="maxSpeedValue">75%</span>
+                  </div>
+                  <input type="range" id="maxSpeedSlider" min="15" max="100" step="5" value="75" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Live Rover Chassis Preview & Motor Output -->
+            <div class="telemetry-column">
+              <!-- Live Rover Drive Preview -->
+              <div class="card rover-card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Live Motor Output</h2>
+                    <p class="card-desc">Differential drive wheel mix</p>
+                  </div>
+                  <span class="rate-badge" id="txRateBadge">20 Hz</span>
+                </div>
+
+                <div class="rover-visual-grid">
+                  <!-- Top-down 2WD rover diagram -->
+                  <div class="rover-diagram" aria-hidden="true">
+                    <div class="wheel wheel-left" id="wheelLeft"></div>
+                    <div class="wheel wheel-right" id="wheelRight"></div>
+                    <div class="rover-axle"></div>
+                    <div class="rover-body">
+                      <div class="rover-front-led" id="roverFrontLed"></div>
+                      <span class="rover-label">NAV-01</span>
+                      <div class="rover-heading-arrow" id="roverHeadingArrow">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 4l6 12-6-3-6 3 6-12z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Left / Right Motor Bars -->
+                  <div class="motor-meters">
+                    <div class="motor-meter">
+                      <div class="meter-head">
+                        <span>Left Motor</span>
+                        <span class="mono-value" id="leftMotorVal">0%</span>
+                      </div>
+                      <div class="bi-bar">
+                        <div class="bi-bar-center"></div>
+                        <div class="bi-bar-fill" id="leftMotorBar"></div>
+                      </div>
+                    </div>
+
+                    <div class="motor-meter">
+                      <div class="meter-head">
+                        <span>Right Motor</span>
+                        <span class="mono-value" id="rightMotorVal">0%</span>
+                      </div>
+                      <div class="bi-bar">
+                        <div class="bi-bar-center"></div>
+                        <div class="bi-bar-fill" id="rightMotorBar"></div>
+                      </div>
+                    </div>
+
+                    <div class="vector-stats">
+                      <div class="stat-box">
+                        <span class="stat-label">Throttle (Y)</span>
+                        <span class="stat-value mono-value" id="statY">0.00</span>
+                      </div>
+                      <div class="stat-box">
+                        <span class="stat-label">Steering (X)</span>
+                        <span class="stat-value mono-value" id="statX">0.00</span>
+                      </div>
+                      <div class="stat-box">
+                        <span class="stat-label">Angle</span>
+                        <span class="stat-value mono-value" id="statAngle">0°</span>
+                      </div>
+                      <div class="stat-box">
+                        <span class="stat-label">PWM Limit</span>
+                        <span class="stat-value mono-value" id="statPwm">191</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Packet Console -->
+              <div class="card console-card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Motor Command Stream</h2>
+                    <p class="card-desc">Outgoing packets sent to car controller</p>
+                  </div>
+                  <button class="ghost-btn" id="clearLogBtn">Clear</button>
+                </div>
+                <div class="console-log" id="consoleLog" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. NAVIGATION TAB (EMPTY PLACEHOLDER) -->
+        <section class="tab-panel" id="panel-navigation" role="tabpanel" hidden>
+          <div class="empty-workspace">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+            </div>
+            <span class="empty-pill">Not Implemented Yet</span>
+            <h2>Autonomous Navigation</h2>
+            <p>This tab is reserved for waypoint routing, path planning, and obstacle avoidance once the rover sensors arrive.</p>
+          </div>
+        </section>
+
+        <!-- 3. MAPPING TAB (EMPTY PLACEHOLDER) -->
+        <section class="tab-panel" id="panel-mapping" role="tabpanel" hidden>
+          <div class="empty-workspace">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                <line x1="8" y1="2" x2="8" y2="18" />
+                <line x1="16" y1="6" x2="16" y2="22" />
+              </svg>
+            </div>
+            <span class="empty-pill">Not Implemented Yet</span>
+            <h2>Real-Time Mapping</h2>
+            <p>This tab is reserved for the live 2D SLAM / occupancy-grid map canvas once LiDAR or ultrasonic sensors are installed.</p>
+          </div>
+        </section>
+
+        <!-- 4. AI EXPLANATION TAB (EMPTY PLACEHOLDER) -->
+        <section class="tab-panel" id="panel-explanation" role="tabpanel" hidden>
+          <div class="empty-workspace">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z" />
+                <line x1="9" y1="21" x2="15" y2="21" />
+              </svg>
+            </div>
+            <span class="empty-pill">Not Implemented Yet</span>
+            <h2>AI Explanation</h2>
+            <p>This tab is reserved for Explainable AI (XAI) decision traces, confidence scores, and cognitive reasoning logs.</p>
+          </div>
+        </section>
+
+        <!-- 5. ADMIN DASHBOARD TAB (EMPTY PLACEHOLDER) -->
+        <section class="tab-panel" id="panel-admin" role="tabpanel" hidden>
+          <div class="empty-workspace">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </div>
+            <span class="empty-pill">Not Implemented Yet</span>
+            <h2>Admin Dashboard</h2>
+            <p>This tab is reserved for system health, motor calibration, telemetry logs, and team configuration controls.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- Car Connection Configuration Modal -->
+  <div class="modal-backdrop" id="connectionModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Rover Connection Settings</h2>
+          <p>Switch between Simulation, WebSocket, or HTTP motor endpoints.</p>
+        </div>
+        <button class="icon-close-btn" id="closeConnectionBtn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="connectionForm" class="modal-body">
+        <div class="field-group">
+          <label for="connModeSelect">Transport Mode</label>
+          <select id="connModeSelect">
+            <option value="sim">Simulation Mode (No hardware required)</option>
+            <option value="ws">WebSocket (Real-time JSON stream — ESP32 / Pi)</option>
+            <option value="http-post">HTTP POST (JSON body to endpoint)</option>
+            <option value="http-get">HTTP GET (Query params e.g. ?dir=forward&amp;speed=75)</option>
+          </select>
+        </div>
+
+        <div class="field-group" id="endpointGroup">
+          <label for="endpointInput">Car Endpoint URL</label>
+          <input type="text" id="endpointInput" placeholder="ws://192.168.4.1/ws" autocomplete="off" />
+          <small class="field-hint" id="endpointHint">Example: ws://192.168.4.1/ws or http://192.168.4.1/move</small>
+        </div>
+
+        <div class="field-group">
+          <label for="sendRateInput">Command Send Rate (Hz)</label>
+          <input type="number" id="sendRateInput" min="5" max="50" value="20" />
+          <small class="field-hint">Higher rate feels smoother over WebSocket (20 Hz recommended; 10 Hz for HTTP).</small>
+        </div>
+
+        <div class="payload-preview">
+          <div class="payload-title">Payload Format Preview</div>
+          <pre id="payloadPreviewCode">{ "cmd": "FORWARD", "x": 0.00, "y": 0.85, "left": 64, "right": 64, "speed": 75 }</pre>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelConnectionBtn">Cancel</button>
+          <button type="submit" class="primary-btn" id="saveConnectionBtn">Apply &amp; Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="js/transport.js"></script>
+  <script defer src="js/joystick.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
